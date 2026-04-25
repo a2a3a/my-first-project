@@ -1,0 +1,168 @@
+你是一个资深全栈工程师，请帮我生成一个完整可运行的 SaaS 项目：AI老照片修复网站（Photo Restoration SaaS）。
+
+## 🎯 项目目标
+用户上传老照片 → AI自动修复 → 返回高清结果 → 支持对比（Before/After）→ 用户可下载 → 支持付费解锁高清版本。
+
+这是一个可商业化的MVP，不是demo。
+
+---
+
+## 🧱 技术栈要求
+
+前端：
+- Next.js（React）
+- TailwindCSS
+- 支持响应式
+- UI简洁偏产品化（参考 SaaS 风格）
+
+后端：
+- Next.js API Routes 或 Node.js server
+- 支持图片上传
+- 支持调用 AI API
+
+AI能力：
+- 使用 OpenAI Image API（image edit / image generation）
+- 需要封装成服务层，方便替换模型
+
+支付（先预留结构）：
+- Stripe（只做接口占位，不强制完整接入）
+
+存储：
+- 本地存储 or S3结构抽象（先mock也可以）
+
+---
+
+## 🧠 核心功能模块
+
+### 1. 上传模块
+- 支持上传老照片（jpg/png/webp）
+- 上传后立即展示 preview
+
+---
+
+### 2. Before / After 对比模块（核心）
+- 左侧：原图 Before
+- 右侧：AI修复 After
+- 支持 loading 状态（修复中）
+
+---
+
+### 3. AI修复功能（核心逻辑）
+- 上传图片 → 调用 backend API
+- backend 调用 OpenAI Image API
+- 返回修复后的图片 URL
+- 前端展示
+
+要求：
+- prompt 设计用于“old photo restoration”：
+  - 去划痕
+  - 提高清晰度
+  - 黑白上色（如果适用）
+  - 修复人脸细节
+
+---
+
+### 4. 付费系统（结构预留）
+- 免费用户：
+  - 输出带水印
+  - 低清预览
+- 付费用户：
+  - 高清无水印下载
+
+不需要完整支付实现，但要设计好：
+- user plan字段
+- permission控制逻辑
+
+---
+
+### 5. 下载功能
+- 用户可以下载修复后的图片
+- 使用 blob download
+
+---
+
+## 🎨 UI要求
+
+整体风格：
+- 极简 SaaS 风格
+- 白底 + 卡片布局
+- 强调“前后对比视觉冲击”
+
+必须包含：
+- 上传按钮（主CTA）
+- “Start Restore”按钮
+- Before/After 双栏
+- loading状态（AI processing...）
+
+---
+
+## ⚙️ API设计
+
+请实现以下接口：
+
+### POST /api/restore
+输入：
+- image file
+
+输出：
+- restoredImageUrl
+
+逻辑：
+1. 接收图片
+2. 调用 OpenAI Image API
+3. 返回结果
+
+---
+
+## 🧩 项目结构要求
+
+请使用清晰结构：
+
+/app
+  /page.tsx
+  /api/restore
+/components
+  UploadBox.tsx
+  CompareView.tsx
+  PricingGate.tsx
+/lib
+  openai.ts
+  imagePrompt.ts
+/utils
+  fileUpload.ts
+
+---
+
+## 🧠 AI Prompt要求（非常重要）
+
+用于修复图片的 prompt：
+
+"You are an expert photo restoration AI. Restore this old photo by:
+- removing scratches and noise
+- enhancing facial details
+- improving sharpness
+- restoring faded colors naturally
+- keeping the original style and composition"
+
+---
+
+## 💰 商业化逻辑（必须实现结构）
+
+请预留：
+
+- isProUser boolean
+- free vs pro rendering difference
+- watermark overlay logic
+
+---
+
+## 🚀 最终目标
+
+这个项目应该可以：
+- 本地运行 npm run dev
+- 上传图片
+- 返回AI修复结果
+- 展示Before/After对比
+- 具备商业化结构
+
+请生成完整可运行代码，不要只给片段。
